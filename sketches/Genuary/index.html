@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Genuary 2025 - Gallery</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+      min-height: 100vh;
+      color: #fff;
+    }
+
+    header {
+      text-align: center;
+      padding: 30px 20px;
+      background: rgba(0, 0, 0, 0.3);
+    }
+
+    header h1 {
+      font-size: 3em;
+      margin-bottom: 10px;
+      background: linear-gradient(90deg, #ff6b6b, #feca57, #48dbfb, #ff9ff3);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    header p {
+      color: #aaa;
+      font-size: 1.2em;
+    }
+
+    /* Navigation des jours */
+    .day-navigation {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 20px;
+      padding: 20px;
+      background: rgba(0, 0, 0, 0.2);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .nav-btn {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      border: none;
+      color: white;
+      padding: 12px 25px;
+      font-size: 1.1em;
+      border-radius: 25px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .nav-btn:hover {
+      transform: scale(1.05);
+      box-shadow: 0 5px 20px rgba(102, 126, 234, 0.5);
+    }
+
+    .nav-btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .day-indicator {
+      font-size: 1.5em;
+      font-weight: bold;
+      min-width: 200px;
+      text-align: center;
+    }
+
+    .day-title {
+      font-size: 0.8em;
+      color: #aaa;
+      margin-top: 5px;
+    }
+
+    /* Sélecteur de jour */
+    .day-selector {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      padding: 15px;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    .day-dot {
+      width: 35px;
+      height: 35px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.1);
+      border: 2px solid rgba(255, 255, 255, 0.3);
+      cursor: pointer;
+      transition: all 0.3s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.8em;
+    }
+
+    .day-dot:hover {
+      background: rgba(255, 255, 255, 0.3);
+      transform: scale(1.1);
+    }
+
+    .day-dot.active {
+      background: linear-gradient(135deg, #ff6b6b, #feca57);
+      border-color: #fff;
+      transform: scale(1.15);
+    }
+
+    /* Iframe du sketch */
+    .sketch-container {
+      display: flex;
+      justify-content: center;
+      padding: 30px;
+    }
+
+    .sketch-frame {
+      width: 820px;
+      height: 820px;
+      border: none;
+      border-radius: 15px;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+      background: #000;
+    }
+
+    /* Chatbot */
+    .chatbot-container {
+      max-width: 800px;
+      margin: 30px auto;
+      padding: 0 20px 30px;
+    }
+
+    .chatbot-header {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      padding: 20px;
+      border-radius: 15px 15px 0 0;
+      text-align: center;
+    }
+
+    .chatbot-header h2 {
+      font-size: 1.5em;
+      margin-bottom: 5px;
+    }
+
+    .chatbot-header p {
+      font-size: 0.9em;
+      opacity: 0.8;
+    }
+
+    .chat-messages {
+      background: rgba(0, 0, 0, 0.4);
+      height: 300px;
+      overflow-y: auto;
+      padding: 20px;
+    }
+
+    .message {
+      margin-bottom: 15px;
+      animation: fadeIn 0.3s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .message.bot {
+      text-align: left;
+    }
+
+    .message.user {
+      text-align: right;
+    }
+
+    .message-content {
+      display: inline-block;
+      padding: 12px 18px;
+      border-radius: 20px;
+      max-width: 80%;
+    }
+
+    .bot .message-content {
+      background: rgba(102, 126, 234, 0.3);
+      border-bottom-left-radius: 5px;
+    }
+
+    .user .message-content {
+      background: rgba(255, 107, 107, 0.3);
+      border-bottom-right-radius: 5px;
+    }
+
+    .chat-input-container {
+      display: flex;
+      gap: 10px;
+      padding: 15px 20px;
+      background: rgba(0, 0, 0, 0.3);
+      border-radius: 0 0 15px 15px;
+    }
+
+    .chat-input {
+      flex: 1;
+      padding: 12px 20px;
+      border: none;
+      border-radius: 25px;
+      background: rgba(255, 255, 255, 0.1);
+      color: white;
+      font-size: 1em;
+    }
+
+    .chat-input::placeholder {
+      color: rgba(255, 255, 255, 0.5);
+    }
+
+    .chat-input:focus {
+      outline: none;
+      background: rgba(255, 255, 255, 0.15);
+    }
+
+    .send-btn {
+      background: linear-gradient(135deg, #ff6b6b, #feca57);
+      border: none;
+      color: white;
+      padding: 12px 25px;
+      border-radius: 25px;
+      cursor: pointer;
+      font-size: 1em;
+      transition: all 0.3s ease;
+    }
+
+    .send-btn:hover {
+      transform: scale(1.05);
+    }
+
+    /* Quick replies */
+    .quick-replies {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 10px 20px;
+      background: rgba(0, 0, 0, 0.2);
+    }
+
+    .quick-reply {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: white;
+      padding: 8px 15px;
+      border-radius: 20px;
+      cursor: pointer;
+      font-size: 0.85em;
+      transition: all 0.3s ease;
+    }
+
+    .quick-reply:hover {
+      background: rgba(255, 255, 255, 0.2);
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 20px;
+      color: #666;
+      font-size: 0.9em;
+    }
+
+    /* Scrollbar personnalisée */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: rgba(0, 0, 0, 0.2);
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: rgba(255, 255, 255, 0.2);
+      border-radius: 4px;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(255, 255, 255, 0.3);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>🎨 GENUARY 2025</h1>
+    <p>31 jours de créativité générative</p>
+  </header>
+
+  <nav class="day-navigation">
+    <button class="nav-btn" id="prevBtn" onclick="changeDay(-1)">← Précédent</button>
+    <div class="day-indicator">
+      <div id="dayNumber">Day 1</div>
+      <div class="day-title" id="dayTitle">One Color, One Shape</div>
+    </div>
+    <button class="nav-btn" id="nextBtn" onclick="changeDay(1)">Suivant →</button>
+  </nav>
+
+  <div class="day-selector" id="daySelector"></div>
+
+  <main class="sketch-container">
+    <iframe id="sketchFrame" class="sketch-frame" src="Day01_OneColorOneShape/index.html"></iframe>
+  </main>
+
+  <!-- Chatbot -->
+  <section class="chatbot-container">
+    <div class="chatbot-header">
+      <h2>🤖 Assistant Genuary</h2>
+      <p>Posez-moi des questions sur les sketches!</p>
+    </div>
+    
+    <div class="quick-replies">
+      <button class="quick-reply" onclick="sendQuickReply('Bonjour')">👋 Bonjour</button>
+      <button class="quick-reply" onclick="sendQuickReply('C\'est quoi Genuary ?')">❓ C'est quoi Genuary ?</button>
+      <button class="quick-reply" onclick="sendQuickReply('Quel jour recommandes-tu ?')">⭐ Recommandation</button>
+      <button class="quick-reply" onclick="sendQuickReply('Comment ça marche ?')">🔧 Comment ça marche ?</button>
+      <button class="quick-reply" onclick="sendQuickReply('Qui a créé ça ?')">👤 Auteur</button>
+    </div>
+
+    <div class="chat-messages" id="chatMessages">
+      <div class="message bot">
+        <div class="message-content">
+          Bienvenue ! 👋 Je suis l'assistant Genuary. Posez-moi des questions sur les sketches ou utilisez les boutons rapides ci-dessus !
+        </div>
+      </div>
+    </div>
+
+    <div class="chat-input-container">
+      <input type="text" class="chat-input" id="chatInput" placeholder="Écrivez votre message..." onkeypress="handleKeyPress(event)">
+      <button class="send-btn" onclick="sendMessage()">Envoyer</button>
+    </div>
+  </section>
+
+  <footer>
+    <p>Genuary 2025 - Créé avec p5.js | Julien MENET</p>
+  </footer>
+
+  <script>
+    // Données des jours
+    const days = [
+      { folder: "Day01_OneColorOneShape", title: "One Color, One Shape", prompt: "Une couleur, une forme." },
+      { folder: "Day02_TwelvePrinciples", title: "12 Principles of Animation", prompt: "Les 12 principes de l'animation." },
+      { folder: "Day03_Fibonacci", title: "Fibonacci", prompt: "Utiliser la suite de Fibonacci." },
+      { folder: "Day04_Lowres", title: "Lowres", prompt: "Image en basse résolution, pixelisée." },
+      { folder: "Day05_WriteGenuary", title: "Write Genuary", prompt: "Écrire 'Genuary' sans utiliser de police." },
+      { folder: "Day06_LightsOnOff", title: "Lights On/Off", prompt: "Quelque chose qui change quand on allume/éteint." },
+      { folder: "Day07_BooleanAlgebra", title: "Boolean Algebra", prompt: "S'inspirer de l'algèbre booléenne." },
+      { folder: "Day08_ACity", title: "A City", prompt: "Créer une métropole générative." },
+      { folder: "Day09_CrazyAutomaton", title: "Crazy Automaton", prompt: "Automate cellulaire avec des règles folles." },
+      { folder: "Day10_PolarCoordinates", title: "Polar Coordinates", prompt: "Coordonnées polaires." },
+      { folder: "Day11_Quine", title: "Quine", prompt: "Un programme qui affiche son propre code source." },
+      { folder: "Day12_BoxesOnly", title: "Boxes Only", prompt: "Uniquement des boîtes." },
+      { folder: "Day13_SelfPortrait", title: "Self Portrait", prompt: "Auto-portrait avec des formes basiques." },
+      { folder: "Day14_EverythingFits", title: "Everything Fits", prompt: "Tout s'emboîte parfaitement." },
+      { folder: "Day15_InvisibleShadows", title: "Invisible Shadows", prompt: "Objets invisibles, seules les ombres sont visibles." },
+      { folder: "Day16_OrderDisorder", title: "Order/Disorder", prompt: "Ordre et désordre." },
+      { folder: "Day17_WallpaperGroup", title: "Wallpaper Group", prompt: "17 façons de couvrir un plan avec un motif répétitif." },
+      { folder: "Day18_UnexpectedPath", title: "Unexpected Path", prompt: "Une route qui change de direction selon une règle simple." },
+      { folder: "Day19_16x16", title: "16x16", prompt: "Grille 16x16." },
+      { folder: "Day20_OneLine", title: "One Line", prompt: "Une œuvre faite d'une seule ligne." },
+      { folder: "Day21_BauhausPoster", title: "Bauhaus Poster", prompt: "Poster inspiré du Bauhaus." },
+      { folder: "Day22_PenPlotter", title: "Pen Plotter", prompt: "Prêt pour traceur à stylo." },
+      { folder: "Day23_Transparency", title: "Transparency", prompt: "Explorer la transparence." },
+      { folder: "Day24_PerfectionistNightmare", title: "Perfectionist's Nightmare", prompt: "Le cauchemar du perfectionniste." },
+      { folder: "Day25_OrganicGeometry", title: "Organic Geometry", prompt: "Formes organiques construites avec des formes géométriques." },
+      { folder: "Day26_RecursiveGrids", title: "Recursive Grids", prompt: "Grilles récursives." },
+      { folder: "Day27_Lifeform", title: "Lifeform", prompt: "Une forme qui semble vivante ou qui grandit." },
+      { folder: "Day28_HTMLOnly", title: "HTML Only", prompt: "Pas de bibliothèques, pas de canvas, uniquement HTML." },
+      { folder: "Day29_GeneticEvolution", title: "Genetic Evolution", prompt: "Évolution génétique et mutation." },
+      { folder: "Day30_BugFeature", title: "Bug = Feature", prompt: "Ce n'est pas un bug, c'est une fonctionnalité." },
+      { folder: "Day31_GLSL", title: "GLSL", prompt: "Créer une œuvre uniquement avec des shaders." }
+    ];
+
+    let currentDay = 1;
+
+    // Initialiser le sélecteur de jours
+    function initDaySelector() {
+      const selector = document.getElementById('daySelector');
+      for (let i = 1; i <= 31; i++) {
+        const dot = document.createElement('div');
+        dot.className = 'day-dot' + (i === 1 ? ' active' : '');
+        dot.textContent = i;
+        dot.onclick = () => goToDay(i);
+        selector.appendChild(dot);
+      }
+    }
+
+    // Changer de jour
+    function changeDay(delta) {
+      const newDay = currentDay + delta;
+      if (newDay >= 1 && newDay <= 31) {
+        goToDay(newDay);
+      }
+    }
+
+    // Aller à un jour spécifique
+    function goToDay(day) {
+      currentDay = day;
+      const dayData = days[day - 1];
+      
+      // Mettre à jour l'affichage
+      document.getElementById('dayNumber').textContent = `Day ${day}`;
+      document.getElementById('dayTitle').textContent = dayData.title;
+      document.getElementById('sketchFrame').src = `${dayData.folder}/index.html`;
+      
+      // Mettre à jour les points
+      document.querySelectorAll('.day-dot').forEach((dot, index) => {
+        dot.classList.toggle('active', index === day - 1);
+      });
+      
+      // Mettre à jour les boutons
+      document.getElementById('prevBtn').disabled = day === 1;
+      document.getElementById('nextBtn').disabled = day === 31;
+    }
+
+    // Navigation clavier
+    document.addEventListener('keydown', (e) => {
+      if (e.target.tagName === 'INPUT') return;
+      if (e.key === 'ArrowLeft') changeDay(-1);
+      if (e.key === 'ArrowRight') changeDay(1);
+    });
+
+    // ===== CHATBOT =====
+    const chatResponses = {
+      // Salutations
+      'bonjour': ['Bonjour ! 👋 Comment puis-je vous aider aujourd\'hui ?', 'Hey ! Bienvenue sur Genuary 2025 ! Que voulez-vous savoir ?', 'Salut ! Ravi de vous voir ici ! 🎨'],
+      'salut': ['Salut ! 👋 Prêt à explorer les sketches ?', 'Hello ! Que puis-je faire pour vous ?'],
+      'hello': ['Hello ! 👋 Welcome to Genuary 2025!', 'Hi there! Comment puis-je vous aider ?'],
+      'hey': ['Hey ! 🙌 Quoi de neuf ?', 'Hey ! Prêt pour un voyage créatif ?'],
+      'coucou': ['Coucou ! 🎨 Quel jour voulez-vous explorer ?'],
+      
+      // Questions sur Genuary
+      'genuary': ['Genuary est un défi créatif où les artistes créent une œuvre générative chaque jour de janvier ! 🎨 Chaque jour a un thème différent (prompt) qui sert d\'inspiration.', 'C\'est un challenge de creative coding ! Pendant 31 jours, on crée des œuvres basées sur des prompts quotidiens. C\'est une super façon d\'explorer l\'art génératif !'],
+      'c\'est quoi': ['Genuary = Generative + January ! Un mois entier dédié à la création d\'art génératif. Chaque jour propose un nouveau défi créatif ! 🚀'],
+      
+      // Recommandations
+      'recommande': ['Je vous recommande le Day 3 (Fibonacci) pour ses magnifiques spirales ! 🌀 Ou le Day 27 (Lifeform) pour voir une plante qui pousse ! 🌱', 'Essayez le Day 8 (A City) pour une ville nocturne magnifique ! 🌃 Ou le Day 9 (Crazy Automaton) si vous aimez les patterns hypnotiques !', 'Mes favoris : Day 29 (Genetic Evolution) pour voir l\'évolution en action, et Day 30 (Bug Feature) pour du fun avec les glitches ! 🐛'],
+      'favori': ['Mon favori ? Difficile de choisir ! Le Day 21 (Bauhaus Poster) a un style super clean, et le Day 31 (GLSL) est visuellement époustouflant ! 🎯'],
+      'meilleur': ['Chaque jour est unique ! Mais le Day 2 (12 Principles) est parfait pour comprendre l\'animation, et le Day 25 (Organic Geometry) crée des créatures trop mignonnes ! 🐛'],
+      
+      // Comment ça marche
+      'comment': ['Utilisez les flèches ← → ou cliquez sur les numéros pour naviguer entre les jours ! Chaque sketch est interactif : essayez de cliquer ou bouger la souris ! 🖱️', 'Navigation : flèches du clavier ou boutons. Interactivité : chaque sketch réagit à la souris ou aux clics. Amusez-vous ! 🎮'],
+      'marche': ['Simple ! Naviguez entre les 31 jours avec les boutons ou les numéros. Chaque sketch est créé avec p5.js et est interactif ! 🎨'],
+      'interactif': ['Oui ! Presque tous les sketches sont interactifs ! 🖱️ Essayez : \n• Bouger la souris\n• Cliquer\n• Appuyer sur ESPACE\n• Maintenir le clic'],
+      
+      // Auteur
+      'créé': ['Ces sketches ont été créés par Julien MENET pour le challenge Genuary 2025 ! 👨‍💻', 'Fait avec ❤️ par Julien MENET, utilisant p5.js pour le creative coding !'],
+      'auteur': ['L\'auteur de cette galerie est Julien MENET. Le challenge Genuary a été créé par la communauté du creative coding ! 🎨'],
+      'qui': ['Julien MENET est le créateur de ces sketches ! Genuary lui-même est un projet communautaire avec des prompts proposés par différents artistes ! 👥'],
+      
+      // Techniques
+      'p5': ['p5.js est une bibliothèque JavaScript pour le creative coding ! Elle rend la création d\'art génératif accessible et fun. 🖌️ Visitez p5js.org pour en savoir plus !'],
+      'code': ['Chaque sketch est écrit en JavaScript avec p5.js ! Le code est dans les fichiers sketch.js de chaque dossier. Feel free to explore ! 💻'],
+      'apprendre': ['Pour apprendre le creative coding : \n1. Visitez p5js.org\n2. Regardez The Coding Train sur YouTube\n3. Participez à Genuary l\'année prochaine ! 📚'],
+      
+      // Jours spécifiques
+      'jour 1': ['Day 1 : Une couleur, une forme ! Des cercles bleus flottants avec une animation pulsante. Cliquez pour voir ! 💙'],
+      'jour 3': ['Day 3 : Fibonacci ! Une spirale phyllotactique basée sur l\'angle d\'or (137.5°). Magnifique ! 🌻'],
+      'jour 8': ['Day 8 : Une ville ! Un skyline nocturne généré aléatoirement avec des fenêtres qui s\'allument. Cliquez pour régénérer ! 🌃'],
+      'jour 28': ['Day 28 : HTML Only ! Ce jour est spécial : pas de canvas, que du HTML/CSS pur ! Regardez ces divs danser ! 💃'],
+      'jour 31': ['Day 31 : GLSL ! Le grand final avec des shaders ! Bougez la souris pour interagir avec le pattern psychédélique ! 🌈'],
+      
+      // Émotions
+      'cool': ['N\'est-ce pas ? 😎 L\'art génératif, c\'est magique !', 'Merci ! J\'adore aussi ! 🎨'],
+      'beau': ['Merci ! Le creative coding permet de créer des choses magnifiques avec du code ! ✨', 'L\'art génératif a ce pouvoir de créer de la beauté à partir de mathématiques ! 🧮✨'],
+      'wow': ['Je sais, c\'est impressionnant ! 🤩 Chaque sketch a sa propre personnalité !'],
+      'incroyable': ['Merci ! 🙏 C\'est la magie du code créatif !'],
+      
+      // Aide
+      'aide': ['Je peux vous aider avec :\n• Navigation entre les jours\n• Infos sur Genuary\n• Recommandations de sketches\n• Questions techniques\nQue voulez-vous savoir ? 🤔'],
+      'help': ['Besoin d\'aide ? Posez-moi des questions sur les sketches, Genuary, ou comment naviguer ! 🆘'],
+      
+      // Au revoir
+      'merci': ['De rien ! 😊 Profitez bien des sketches !', 'Avec plaisir ! N\'hésitez pas si vous avez d\'autres questions ! 🎨'],
+      'bye': ['Au revoir ! 👋 Revenez quand vous voulez !', 'À bientôt ! Continuez à explorer le creative coding ! 🚀'],
+      'au revoir': ['Au revoir ! J\'espère que vous avez aimé les sketches ! 👋✨']
+    };
+
+    const defaultResponses = [
+      'Hmm, je ne suis pas sûr de comprendre. 🤔 Essayez de me demander des infos sur un jour spécifique ou sur Genuary !',
+      'Je suis un chatbot simple, je ne comprends pas tout ! Essayez : "C\'est quoi Genuary ?" ou "Quel jour recommandes-tu ?"',
+      'Bonne question ! Malheureusement je n\'ai pas la réponse. Essayez les boutons rapides ci-dessus ! 👆',
+      'Je n\'ai pas compris, mais je peux vous parler des 31 jours de Genuary ! Que voulez-vous savoir ? 🎨'
+    ];
+
+    function findResponse(message) {
+      const lowerMessage = message.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+      
+      for (const [key, responses] of Object.entries(chatResponses)) {
+        if (lowerMessage.includes(key)) {
+          return responses[Math.floor(Math.random() * responses.length)];
+        }
+      }
+      
+      return defaultResponses[Math.floor(Math.random() * defaultResponses.length)];
+    }
+
+    function addMessage(content, isUser = false) {
+      const messagesDiv = document.getElementById('chatMessages');
+      const messageDiv = document.createElement('div');
+      messageDiv.className = `message ${isUser ? 'user' : 'bot'}`;
+      messageDiv.innerHTML = `<div class="message-content">${content}</div>`;
+      messagesDiv.appendChild(messageDiv);
+      messagesDiv.scrollTop = messagesDiv.scrollHeight;
+    }
+
+    function sendMessage() {
+      const input = document.getElementById('chatInput');
+      const message = input.value.trim();
+      
+      if (message === '') return;
+      
+      // Ajouter le message de l'utilisateur
+      addMessage(message, true);
+      input.value = '';
+      
+      // Réponse du bot (avec un petit délai)
+      setTimeout(() => {
+        const response = findResponse(message);
+        addMessage(response, false);
+      }, 500 + Math.random() * 500);
+    }
+
+    function sendQuickReply(message) {
+      document.getElementById('chatInput').value = message;
+      sendMessage();
+    }
+
+    function handleKeyPress(event) {
+      if (event.key === 'Enter') {
+        sendMessage();
+      }
+    }
+
+    // Initialisation
+    initDaySelector();
+  </script>
+</body>
+</html>
