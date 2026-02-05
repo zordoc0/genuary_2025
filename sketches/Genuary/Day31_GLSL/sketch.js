@@ -6,16 +6,23 @@ let theShader;
 
 function preload() {
   // Load shader files
-  // theShader = loadShader('shader.vert', 'shader.frag');
+  theShader = loadShader('shader.vert', 'shader.frag');
 }
 
 function setup() {
   createCanvas(800, 800, WEBGL);
-  // Your code here
+  noStroke();
 }
 
 function draw() {
-  background(220);
-  // shader(theShader);
-  // Your code here
+  // Utiliser le shader
+  shader(theShader);
+  
+  // Passer les uniforms au shader
+  theShader.setUniform('u_time', millis() / 1000.0);
+  theShader.setUniform('u_resolution', [width, height]);
+  theShader.setUniform('u_mouse', [mouseX / width, 1.0 - mouseY / height]);
+  
+  // Dessiner un rectangle qui couvre tout l'écran
+  rect(0, 0, width, height);
 }
